@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casetta Booth — Retro Photobooth</title>
+<meta name="description" content="A cozy retro photobooth, right in your browser.">
+
+<!-- Fonts: a bubbly display face + a soft rounded body face + a mono face for stamps -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&family=Space+Mono:wght@400;700&family=Playfair+Display:wght@700;900&family=Special+Elite&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ambient grain + vignette layers sit above everything, pointer-events none -->
+<div class="grain-overlay" aria-hidden="true"></div>
+
+<div class="app" id="app">
+
+  <!-- ============ SCREEN 1 : SETUP COUNTER ============ -->
+  <section class="screen setup-screen" id="screen-setup" data-active="true">
+    <div class="marquee-bar">
+      <div class="marquee-track">
+        <span>✧ CASETTA BOOTH ✧ STEP RIGHT UP ✧ 4 SHOTS FOR YOUR MEMORIES ✧ CASETTA BOOTH ✧ STEP RIGHT UP ✧ 4 SHOTS FOR YOUR MEMORIES ✧</span>
+        <span aria-hidden="true">✧ CASETTA BOOTH ✧ STEP RIGHT UP ✧ 4 SHOTS FOR YOUR MEMORIES ✧ CASETTA BOOTH ✧ STEP RIGHT UP ✧ 4 SHOTS FOR YOUR MEMORIES ✧</span>
+      </div>
+    </div>
+
+    <header class="setup-header">
+      <h1 class="booth-title">Casetta<span>Booth</span></h1>
+      <p class="booth-sub">set your booth up, then step inside for your strip</p>
+    </header>
+
+    <div class="counter-desk">
+
+      <!-- Shot count -->
+      <fieldset class="option-card" data-option="count">
+        <legend>How many shots?</legend>
+        <div class="pill-row" role="radiogroup" aria-label="Number of shots">
+          <button type="button" class="pill" data-value="3">3</button>
+          <button type="button" class="pill is-active" data-value="4">4</button>
+          <button type="button" class="pill" data-value="6">6</button>
+        </div>
+      </fieldset>
+
+      <!-- Layout -->
+      <fieldset class="option-card" data-option="layout">
+        <legend>Strip layout</legend>
+        <div class="pill-row" role="radiogroup" aria-label="Layout">
+          <button type="button" class="pill is-active" data-value="strip">
+            <span class="pill-icon icon-strip"></span> Column
+          </button>
+          <button type="button" class="pill" data-value="grid">
+            <span class="pill-icon icon-grid"></span> Grid
+          </button>
+        </div>
+      </fieldset>
+
+      <!-- Print size -->
+      <fieldset class="option-card" data-option="size">
+        <legend>Print size</legend>
+        <div class="pill-row" role="radiogroup" aria-label="Print size">
+          <button type="button" class="pill" data-value="small">Small</button>
+          <button type="button" class="pill is-active" data-value="medium">Medium</button>
+          <button type="button" class="pill" data-value="large">Large</button>
+        </div>
+      </fieldset>
+
+      <!-- Frame theme -->
+      <fieldset class="option-card" data-option="theme">
+        <legend>Frame design</legend>
+        <div class="swatch-row" role="radiogroup" aria-label="Frame design">
+          <button type="button" class="swatch is-active" data-value="creamDream" style="--sw-a:#F5EDE1; --sw-b:#E8B4B8;">
+            <span class="swatch-dot"></span>Cream Dream
+          </button>
+          <button type="button" class="swatch" data-value="retroRose" style="--sw-a:#F1D3D8; --sw-b:#7A3B3B;">
+            <span class="swatch-dot"></span>Retro Rose
+          </button>
+          <button type="button" class="swatch" data-value="monoNoir" style="--sw-a:#1c1a19; --sw-b:#efe9df;">
+            <span class="swatch-dot"></span>Mono Noir
+          </button>
+          <button type="button" class="swatch" data-value="mintDiner" style="--sw-a:#DCEBDD; --sw-b:#C0574B;">
+            <span class="swatch-dot"></span>Mint Diner
+          </button>
+          <button type="button" class="swatch" data-value="newspaper" style="--sw-a:#EDE6D6; --sw-b:#1a1a1a;">
+            <span class="swatch-dot"></span>Old Gazette
+          </button>
+        </div>
+      </fieldset>
+
+      <!-- Filter -->
+      <fieldset class="option-card option-card--wide" data-option="filter">
+        <legend>Live filter</legend>
+        <div class="filter-carousel" role="radiogroup" aria-label="Filter">
+          <button type="button" class="filter-chip is-active" data-value="none">No Filter</button>
+          <button type="button" class="filter-chip" data-value="vintage">Vintage Film</button>
+          <button type="button" class="filter-chip" data-value="bw">Classic B&amp;W</button>
+          <button type="button" class="filter-chip" data-value="sepia">Sepia Warmth</button>
+          <button type="button" class="filter-chip" data-value="dreamy">Dreamy Soft</button>
+          <button type="button" class="filter-chip" data-value="vivid">Vivid Pop</button>
+        </div>
+      </fieldset>
+
+      <!-- Stickers -->
+      <fieldset class="option-card" data-option="stickers">
+        <legend>Cute stickers</legend>
+        <label class="toggle-row">
+          <input type="checkbox" id="toggle-stickers" checked>
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span>Scatter stickers on the strip</span>
+        </label>
+      </fieldset>
+
+      <!-- Music -->
+      <fieldset class="option-card option-card--wide" data-option="music">
+        <legend>Booth soundtrack</legend>
+        <div class="music-row">
+          <label class="upload-btn">
+            🎵 Add your own track
+            <input type="file" id="music-file" accept="audio/*" hidden>
+          </label>
+          <span class="music-filename" id="music-filename">no track — booth will play its own quiet chime</span>
+          <label class="toggle-row toggle-row--compact">
+            <input type="checkbox" id="toggle-music" checked>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span>Sound on</span>
+          </label>
+        </div>
+      </fieldset>
+
+    </div>
+
+    <button class="cta-button" id="btn-enter-booth">Step Into The Booth →</button>
+    <p class="camera-hint" id="camera-hint"></p>
+  </section>
+
+  <!-- ============ SCREEN 2 : BOOTH / CAMERA ============ -->
+  <section class="screen booth-screen" id="screen-booth" data-active="false">
+    <div class="booth-machine">
+      <div class="booth-machine__lamp"></div>
+      <div class="viewfinder">
+        <div class="viewfinder__corners">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <video id="video" autoplay playsinline muted></video>
+        <div class="flash-layer" id="flash-layer"></div>
+        <div class="countdown-layer" id="countdown-layer"></div>
+        <div class="booth-status" id="booth-status">shot <span id="shot-current">1</span> / <span id="shot-total">4</span></div>
+      </div>
+      <div class="sprocket-row" aria-hidden="true"></div>
+    </div>
+
+    <aside class="filmstrip-rail" id="filmstrip-rail">
+      <h2>your strip so far</h2>
+      <div class="filmstrip-rail__shots" id="rail-shots"></div>
+    </aside>
+
+    <button class="ghost-button" id="btn-cancel-booth">✕ leave booth</button>
+  </section>
+
+  <!-- ============ SCREEN 3 : PRINTING ============ -->
+  <section class="screen printing-screen" id="screen-printing" data-active="false">
+    <div class="printer">
+      <div class="printer__body">
+        <div class="printer__slot"></div>
+        <div class="printer__light"></div>
+      </div>
+      <div class="printer__strip-wrap" id="printer-strip-wrap">
+        <img id="printer-strip-img" alt="Your printed photo strip">
+      </div>
+    </div>
+    <p class="printer-caption">developing your memories…</p>
+  </section>
+
+  <!-- ============ SCREEN 4 : REVIEW / FINISH ============ -->
+  <section class="screen review-screen" id="screen-review" data-active="false">
+    <div class="review-desk">
+      <div class="final-strip-frame">
+        <img id="final-strip-img" alt="Your finished photo strip">
+      </div>
+
+      <div class="review-panel">
+        <h2 class="booth-title booth-title--small">say something <span>✎</span></h2>
+        <input type="text" id="caption-input" class="caption-input" maxlength="60" placeholder="write a little caption for the bottom…">
+
+        <div class="review-actions">
+          <button class="cta-button" id="btn-download">⬇ Save Copy</button>
+          <button class="secondary-button" id="btn-share">✉ Send / Share</button>
+          <button class="secondary-button" id="btn-retake">↻ Retake All</button>
+        </div>
+        <p class="share-note" id="share-note"></p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<audio id="bg-audio" loop></audio>
+
+<canvas id="work-canvas" style="display:none;"></canvas>
+<canvas id="export-canvas" style="display:none;"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
